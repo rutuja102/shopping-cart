@@ -1,0 +1,21 @@
+<div class="container">
+  <h2>Order for {{ jsonobject.name }}</h2>
+
+  <div *ngFor="let item of itemList">
+    <app-item
+      [ItemName]="item.item"
+      [ItemPrice]="item.price">
+    </app-item>
+  </div>
+
+  <div class="summary">
+    <hr />
+    <p><strong>Total Items:</strong> {{ totalItems }}</p>
+    <p><strong>Total Price:</strong> ₹{{ totalPrice }}</p>
+    
+  </div>
+<div class="time-section">
+  <button (click)="showTime()">Get Current Time</button>
+  <p *ngIf="currenttime"><strong>Now:</strong> {{ currenttime }}</p>
+</div>
+
